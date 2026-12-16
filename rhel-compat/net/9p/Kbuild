@@ -1,0 +1,11 @@
+# Kbuild - out-of-tree build wrapper
+# Use the vsock-patched include/net/9p/client.h from this tree
+LINUXINCLUDE := -I$(src)/../../include $(LINUXINCLUDE)
+ccflags-y += -DCONFIG_NET_9P_VSOCK
+
+CONFIG_NET_9P_XEN := n
+CONFIG_NET_9P_VIRTIO := n
+CONFIG_NET_9P_RDMA := n
+CONFIG_NET_9P_USBG := n
+
+include $(src)/Makefile

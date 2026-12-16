@@ -21,6 +21,7 @@ mkdir -p "$STAGEDIR"
 echo "Copying sources..."
 cp -r linux "$STAGEDIR/"
 cp -r rhel "$STAGEDIR/"
+cp -r rhel-compat "$STAGEDIR/"
 cp README.md LICENSE "$STAGEDIR/" 2>/dev/null || true
 
 # Create tarball

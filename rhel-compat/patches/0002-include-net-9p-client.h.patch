@@ -1,0 +1,14 @@
+--- a/include/net/9p/client.h
++++ b/include/net/9p/client.h
+@@ -118,6 +118,11 @@
+ 			bool privport;
+ 
+ 		} tcp;
++#if IS_ENABLED(CONFIG_NET_9P_VSOCK)
++		struct {
++			u32 port;
++		} vsock;
++#endif
+ 	} trans_opts;
+ 
+ 	struct idr fids;

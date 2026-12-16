@@ -113,6 +113,19 @@ depmod -a
 
 - `linux/` - Modified sources for Fedora (latest kernel)
 - `rhel/` - Modified sources for RHEL/CentOS kernels
+- `rhel-compat/` - Like `rhel/`, but builds against any RHEL 10 kernel
+
+RHEL kernels all report `6.12.0` but receive kernel API changes in z-stream
+updates, so a tree copied from one kernel stops compiling on others (OpenShift
+5.0.4's `211.77.1`, for example, has one of the RHEL 10.3 API changes but not
+the others). `rhel-compat/fs/9p/Kbuild` probes the target kernel's headers and
+defines a `HAVE_*` flag per API change, and `fs/9p/compat.h` adapts the code to
+it. When a new backport breaks the build, add a probe and handle it there; see
+`rhel-compat/BASE` for the changes handled so far.
+
+```bash
+make rhel-compat KDIR=/usr/src/kernels/<kernel>
+```
 
 ## License
 

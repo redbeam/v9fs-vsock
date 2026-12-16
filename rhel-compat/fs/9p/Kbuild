@@ -1,0 +1,25 @@
+# Kbuild - out-of-tree build wrapper with kernel API feature detection
+#
+# All RHEL 10 kernels report 6.12.0, but API changes get backported in
+# z-streams, so probe the target kernel's headers instead of checking
+# versions. Each HAVE_* define is handled in compat.h or at its call site.
+
+# $(call v9fs_has,<header under include/linux>,<fixed string>)
+v9fs_has = $(shell grep -qF '$(2)' $(srctree)/include/linux/$(1) 2>/dev/null && echo y)
+
+# ->mkdir() returns struct dentry * instead of int
+ifeq ($(call v9fs_has,fs.h,struct dentry *(*mkdir)),y)
+ccflags-y += -DHAVE_MKDIR_RETURNS_DENTRY
+endif
+
+# netfs_inode.remote_i_size replaced by netfs_{read,write}_remote_i_size()
+ifeq ($(call v9fs_has,netfs.h,netfs_write_remote_i_size),y)
+ccflags-y += -DHAVE_NETFS_REMOTE_I_SIZE_ACCESSORS
+endif
+
+# file_operations.mmap_prepare and generic_file_readonly_mmap_prepare()
+ifeq ($(call v9fs_has,fs.h,generic_file_readonly_mmap_prepare),y)
+ccflags-y += -DHAVE_MMAP_PREPARE
+endif
+
+include $(src)/Makefile

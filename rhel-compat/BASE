@@ -1,0 +1,11 @@
+# Kernel source the 9p files in this directory were copied from
+# (before applying patches/ and the fs/9p compat changes)
+kernel-6.12.0-264.9.1.el10_3 (SRPM), via rhel/
+#
+# Unlike rhel/, this tree builds against any RHEL 10 kernel: fs/9p/Kbuild
+# detects kernel API differences from the target kernel's headers and
+# fs/9p/compat.h adapts to them. Known differences, with the first kernels
+# seen with each:
+#   ->mkdir() returns struct dentry *     264.x (10.3)
+#   netfs_write_remote_i_size()           211.77.1 (10.2 z-stream), 264.x
+#   .mmap_prepare                         264.x
